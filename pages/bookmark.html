@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>❤️ Favorites - InkVerse</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&family=Bangers&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="animated-bg"></div>
+    
+    <nav id="header">
+        <div class="logo-container" onclick="window.location.href='home.html'">
+            <div class="logo-icon">📖</div>
+            <h1 class="logo-text">InkVerse</h1>
+        </div>
+        <div class="nav-links">
+            <a href="home.html" class="nav-link">🏠 Home</a>
+            <a href="register.html" class="nav-link">👤 Account</a>
+            <a href="bookmark.html" class="nav-link active">❤️ Favorites</a>
+            <a href="contact.html" class="nav-link">💬 Contact</a>
+        </div>
+        <div class="header-actions">
+            <button class="icon-btn search-btn" title="Search">🔍</button>
+            <button class="icon-btn menu-btn" title="Menu">☰</button>
+        </div>
+    </nav>
+
+    <!-- Sidebar Menu -->
+    <div id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h2>📖 InkVerse</h2>
+            <button class="close-sidebar" onclick="closeSidebar()">×</button>
+        </div>
+        <div class="sidebar-content">
+            <a href="home.html" class="sidebar-link">🏠 Home</a>
+            <a href="manga.html" class="sidebar-link">🎌 Manga</a>
+            <a href="manhwa.html" class="sidebar-link">🇰🇷 Manhwa</a>
+            <a href="comics.html" class="sidebar-link">💫 Comics</a>
+            <a href="bookmark.html" class="sidebar-link">❤️ Favorites</a>
+            <a href="contact.html" class="sidebar-link">💬 Contact</a>
+            <div class="sidebar-divider"></div>
+            <div id="authSection"></div>
+        </div>
+    </div>
+    <div id="sidebarOverlay" class="sidebar-overlay" onclick="closeSidebar()"></div>
+
+    <div class="page-container">
+        <div class="favorites-container">
+            <h1 class="page-title">❤️ Your Favorites</h1>
+            <p class="page-subtitle">Keep track of your favorite manga, manhwa, and comics</p>
+            
+            <div class="favorites-tabs">
+                <button class="favorites-tab active" onclick="filterFavorites('all')">All</button>
+                <button class="favorites-tab" onclick="filterFavorites('manga')">Manga</button>
+                <button class="favorites-tab" onclick="filterFavorites('manhwa')">Manhwa</button>
+                <button class="favorites-tab" onclick="filterFavorites('comics')">Comics</button>
+            </div>
+
+            <div id="favorites-grid" class="content-grid">
+                <div class="empty-state">
+                    <div class="empty-icon">💔</div>
+                    <h2>No Favorites Yet</h2>
+                    <p>Start exploring and add your favorite titles!</p>
+                    <a href="home.html" class="btn btn-primary">Browse Collection</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <button id="scrollToTop" class="scroll-to-top" title="Beam me up!">🚀</button>
+    
+    <script src="../js/script.js"></script>
+    <script>
+        function filterFavorites(type) {
+            document.querySelectorAll('.favorites-tab').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+            // Filter logic would go here
+        }
+    </script>
+</body>
+</html>

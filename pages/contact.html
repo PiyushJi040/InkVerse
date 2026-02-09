@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💬 Contact - InkVerse</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&family=Bangers&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="animated-bg"></div>
+    
+    <nav id="header">
+        <div class="logo-container" onclick="window.location.href='home.html'">
+            <div class="logo-icon">📖</div>
+            <h1 class="logo-text">InkVerse</h1>
+        </div>
+        <div class="nav-links">
+            <a href="home.html" class="nav-link">🏠 Home</a>
+            <a href="register.html" class="nav-link">👤 Account</a>
+            <a href="bookmark.html" class="nav-link">❤️ Favorites</a>
+            <a href="contact.html" class="nav-link active">💬 Contact</a>
+        </div>
+        <div class="header-actions">
+            <button class="icon-btn search-btn" title="Search">🔍</button>
+            <button class="icon-btn menu-btn" title="Menu">☰</button>
+        </div>
+    </nav>
+
+    <!-- Sidebar Menu -->
+    <div id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h2>📖 InkVerse</h2>
+            <button class="close-sidebar" onclick="closeSidebar()">×</button>
+        </div>
+        <div class="sidebar-content">
+            <a href="home.html" class="sidebar-link">🏠 Home</a>
+            <a href="manga.html" class="sidebar-link">🎌 Manga</a>
+            <a href="manhwa.html" class="sidebar-link">🇰🇷 Manhwa</a>
+            <a href="comics.html" class="sidebar-link">💫 Comics</a>
+            <a href="bookmark.html" class="sidebar-link">❤️ Favorites</a>
+            <a href="contact.html" class="sidebar-link">💬 Contact</a>
+            <div class="sidebar-divider"></div>
+            <div id="authSection"></div>
+        </div>
+    </div>
+    <div id="sidebarOverlay" class="sidebar-overlay" onclick="closeSidebar()"></div>
+
+    <div class="page-container">
+        <div class="contact-container">
+            <h1 class="page-title">💬 Get in Touch</h1>
+            <p class="page-subtitle">Have questions or feedback? We'd love to hear from you!</p>
+            
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="info-card">
+                        <div class="info-icon">📧</div>
+                        <h3>Email Us</h3>
+                        <p>jaiswalpiyush040@gmail.com</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">🌐</div>
+                        <h3>LinkedIn</h3>
+                        <p><a href="https://www.linkedin.com/in/piyush-jaiswal-1625b6253" target="_blank" style="color: #00d4ff;">Connect with us</a></p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">⏰</div>
+                        <h3>Response Time</h3>
+                        <p>Within 24 hours</p>
+                    </div>
+                </div>
+
+                <div class="contact-form-wrapper">
+                    <h2>Send us a Message</h2>
+                    <form onsubmit="handleContact(event)" class="contact-form">
+                        <div class="form-group">
+                            <label>👤 Name</label>
+                            <input type="text" placeholder="Your name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>📧 Email</label>
+                            <input type="email" placeholder="Your email" required>
+                        </div>
+                        <div class="form-group">
+                            <label>📝 Subject</label>
+                            <input type="text" placeholder="What's this about?" required>
+                        </div>
+                        <div class="form-group">
+                            <label>💬 Message</label>
+                            <textarea rows="5" placeholder="Your message..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <button id="scrollToTop" class="scroll-to-top" title="Beam me up!">🚀</button>
+    
+    <script src="../js/script.js"></script>
+    <script>
+        function handleContact(e) {
+            e.preventDefault();
+            alert('Thank you for contacting InkVerse! We\'ll get back to you soon! 💌');
+            e.target.reset();
+        }
+    </script>
+</body>
+</html>

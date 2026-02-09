@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>👤 Account - InkVerse</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&family=Bangers&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="animated-bg"></div>
+    
+    <nav id="header">
+        <div class="logo-container" onclick="window.location.href='home.html'">
+            <div class="logo-icon">📖</div>
+            <h1 class="logo-text">InkVerse</h1>
+        </div>
+        <div class="nav-links">
+            <a href="home.html" class="nav-link">🏠 Home</a>
+            <a href="register.html" class="nav-link active">👤 Account</a>
+            <a href="bookmark.html" class="nav-link">❤️ Favorites</a>
+            <a href="contact.html" class="nav-link">💬 Contact</a>
+        </div>
+        <div class="header-actions">
+            <button class="icon-btn search-btn" title="Search">🔍</button>
+            <button class="icon-btn menu-btn" title="Menu">☰</button>
+        </div>
+    </nav>
+
+    <!-- Sidebar Menu -->
+    <div id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h2>📖 InkVerse</h2>
+            <button class="close-sidebar" onclick="closeSidebar()">×</button>
+        </div>
+        <div class="sidebar-content">
+            <a href="home.html" class="sidebar-link">🏠 Home</a>
+            <a href="manga.html" class="sidebar-link">🎌 Manga</a>
+            <a href="manhwa.html" class="sidebar-link">🇰🇷 Manhwa</a>
+            <a href="comics.html" class="sidebar-link">💫 Comics</a>
+            <a href="bookmark.html" class="sidebar-link">❤️ Favorites</a>
+            <a href="contact.html" class="sidebar-link">💬 Contact</a>
+            <div class="sidebar-divider"></div>
+            <div id="authSection"></div>
+        </div>
+    </div>
+    <div id="sidebarOverlay" class="sidebar-overlay" onclick="closeSidebar()"></div>
+
+    <div class="page-container">
+        <div class="auth-container">
+            <h1 class="page-title">Welcome to InkVerse</h1>
+            <p class="page-subtitle">Sign in to save your favorites and track your reading</p>
+            
+            <div class="auth-tabs">
+                <button class="auth-tab active" onclick="showTab('login')">Login</button>
+                <button class="auth-tab" onclick="showTab('register')">Register</button>
+            </div>
+
+            <div id="login-form" class="auth-form">
+                <h2>Login to Your Account</h2>
+                <form onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label>📧 Email</label>
+                        <input type="email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>🔒 Password</label>
+                        <input type="password" placeholder="Enter your password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Login</button>
+                </form>
+            </div>
+
+            <div id="register-form" class="auth-form" style="display: none;">
+                <h2>Create New Account</h2>
+                <form onsubmit="handleRegister(event)">
+                    <div class="form-group">
+                        <label>👤 Username</label>
+                        <input type="text" placeholder="Choose a username" required>
+                    </div>
+                    <div class="form-group">
+                        <label>📧 Email</label>
+                        <input type="email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>🔒 Password</label>
+                        <input type="password" placeholder="Create a password" required>
+                    </div>
+                    <div class="form-group">
+                        <label>🔒 Confirm Password</label>
+                        <input type="password" placeholder="Confirm your password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Register</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <button id="scrollToTop" class="scroll-to-top" title="Beam me up!">🚀</button>
+    
+    <script src="../js/script.js"></script>
+    <script>
+        function showTab(tab) {
+            document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            if (tab === 'login') {
+                document.getElementById('login-form').style.display = 'block';
+                document.getElementById('register-form').style.display = 'none';
+            } else {
+                document.getElementById('login-form').style.display = 'none';
+                document.getElementById('register-form').style.display = 'block';
+            }
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const username = e.target.querySelector('input[type="email"]').value.split('@')[0];
+            localStorage.setItem('isLoggedIn', 'true');
+            localStorage.setItem('username', username);
+            alert('Login successful! Welcome back to InkVerse! 🎉');
+            window.location.href = 'home.html';
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            const username = e.target.querySelector('input[type="text"]').value;
+            localStorage.setItem('isLoggedIn', 'true');
+            localStorage.setItem('username', username);
+            alert('Registration successful! Welcome to InkVerse! 🎉');
+            window.location.href = 'home.html';
+        }
+    </script>
+</body>
+</html>

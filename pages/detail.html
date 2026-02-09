@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📖 Details - InkVerse</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&family=Bangers&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="animated-bg"></div>
+    
+    <nav id="header">
+        <div class="logo-container">
+            <div class="logo-icon">📖</div>
+            <h1 class="logo-text">InkVerse</h1>
+        </div>
+        <div class="nav-links">
+            <a href="home.html" class="nav-link">🏠 Home</a>
+            <a href="register.html" class="nav-link">👤 Account</a>
+            <a href="bookmark.html" class="nav-link">❤️ Favorites</a>
+            <a href="contact.html" class="nav-link">💬 Contact</a>
+        </div>
+        <div class="header-actions">
+            <button class="icon-btn search-btn" title="Search">🔍</button>
+            <button class="icon-btn menu-btn" title="Menu">☰</button>
+        </div>
+    </nav>
+
+    <!-- Sidebar Menu -->
+    <div id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h2>📖 InkVerse</h2>
+            <button class="close-sidebar" onclick="closeSidebar()">×</button>
+        </div>
+        <div class="sidebar-content">
+            <a href="home.html" class="sidebar-link">🏠 Home</a>
+            <a href="manga.html" class="sidebar-link">🎌 Manga</a>
+            <a href="manhwa.html" class="sidebar-link">🇰🇷 Manhwa</a>
+            <a href="comics.html" class="sidebar-link">💫 Comics</a>
+            <a href="bookmark.html" class="sidebar-link">❤️ Favorites</a>
+            <a href="contact.html" class="sidebar-link">💬 Contact</a>
+            <div class="sidebar-divider"></div>
+            <div id="authSection"></div>
+        </div>
+    </div>
+    <div id="sidebarOverlay" class="sidebar-overlay" onclick="closeSidebar()"></div>
+
+    <div class="loading" id="loading">
+        <div class="loading-spinner"></div>
+        <p>Loading amazing stories...</p>
+    </div>
+    
+    <div class="detail-container" id="detail-container"></div>
+
+    <button id="scrollToTop" class="scroll-to-top" title="Beam me up!">🚀</button>
+    
+    <script src="../js/script.js"></script>
+</body>
+</html>
